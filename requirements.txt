@@ -1,0 +1,11 @@
+apache-airflow
+
+pandas
+
+sqlalchemy
+
+psycopg2-binary
+
+requests
+
+python-dotenv
