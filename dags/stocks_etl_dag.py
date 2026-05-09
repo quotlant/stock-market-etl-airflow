@@ -4,6 +4,9 @@ import pandas as pd
 import requests
 from airflow.sdk import task, dag
 from sqlalchemy import create_engine
+import os
+
+load_dotenv()
 
 
 @dag(
@@ -52,11 +55,11 @@ def stock_etl_dag():
     
     @task
     def load_stock_data(df):
-        DB_NAME = "defaultdb"
-        DB_USER = "avnadmin"
-        DB_PASSWORD = os.getenv("DB:password")
-        DB_HOST = "pg-3e4619a3-quotlantpq.e.aivencloud.com"
-        DB_PORT = "21003"
+        DB_NAME = os.getenv("DB_NAME") #i get the database name from the environment variable, this is a good practice to keep sensitive information like database credentials out of the code
+        DB_USER = os.getenv("DB_USER") #i get the database user from the environment variable, this is a good practice to keep sensitive information like database credentials out of the code
+        DB_PASSWORD = os.getenv("DB_PASSWORD") #i get the database password from the environment variable, this is a good practice to keep sensitive information like database credentials out of the code
+        DB_HOST = os.getenv("DB_HOST") #i get the database host from the environment variableisgood practice to keep sensitive information like database credentials out of the code
+        DB_PORT = os.getenv("DB_PORT") #i get the database port from the environment variable
         
         engine = create_engine(f'postgresql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}')
         df.to_sql(
